@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="地球物理課程學習紀錄：零長度彈簧、布蓋重力異常與演講心得。">
+<title>重力探勘學習紀錄｜Gravity Speak</title>
+<style>
+:root{--ink:#182b3a;--muted:#617383;--paper:#f5f7f8;--card:#fff;--line:#dce4e8;--blue:#176b87;--teal:#3a8d83;--gold:#d6a64b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.8}
+header{background:linear-gradient(125deg,#102b3d,#176b87);color:white;padding:64px max(6vw,24px) 54px}
+header .eyebrow{letter-spacing:.16em;font-size:.78rem;color:#b9dbe4}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.2;margin:.5rem 0 1rem}header p{max-width:720px;color:#e0edf0;font-size:1.05rem}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}nav a{color:white;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:7px 15px;font-size:.9rem}nav a:hover{background:#ffffff20}
+main{width:min(1040px,90vw);margin:42px auto 90px}.intro{color:var(--muted);margin-bottom:34px}.section{margin:54px 0}.kicker{color:var(--teal);font-size:.78rem;letter-spacing:.15em;font-weight:800}h2{font-size:clamp(1.55rem,3vw,2.2rem);margin:.25rem 0 1rem}h3{font-size:1.18rem;margin:1.5rem 0 .45rem}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 8px 28px #1c39450a;margin:18px 0}.lead{font-size:1.08rem;color:#30495a}.callout{border-left:4px solid var(--gold);padding:12px 17px;background:#fbf7ed;border-radius:0 10px 10px 0;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.mini{background:#f3f7f8;border-radius:13px;padding:17px}.mini strong{display:block;color:var(--blue);margin-bottom:5px}.diagram{width:100%;height:auto;display:block;background:#f7fafb;border-radius:13px;margin:18px 0}.caption{font-size:.86rem;color:var(--muted);text-align:center;margin-top:-10px}.formula{font-family:Georgia,serif;background:#edf3f5;border-radius:9px;padding:12px 16px;overflow:auto;text-align:center;font-size:1.1rem}.tag{display:inline-block;font-size:.78rem;padding:3px 9px;border-radius:999px;background:#e7f2f4;color:#176b87;margin:0 5px 5px 0}.notice{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:15px;margin-top:22px}footer{text-align:center;color:#82919a;padding:28px;border-top:1px solid var(--line);font-size:.85rem}
+a{color:var(--blue)}ul{padding-left:1.3rem}li{margin:.35rem 0}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">GEOPHYSICS FIELD NOTES · 2026</div><h1>重力探勘學習紀錄</h1><p>從重力儀的彈簧系統，到地下構造造成的重力變化，整理課堂延伸問題與學習反思。</p><nav><a href="#spring">零長度彈簧</a><a href="#bouguer">布蓋重力異常</a><a href="#reflection">演講心得</a></nav></header>
+<main>
+<p class="intro">本頁先整理兩個課程延伸問題與演講心得初稿。作業一將於取得作業說明與資料檔後另行增補，不與本頁內容混用。</p>
+<section class="section" id="spring"><div class="kicker">01 · INSTRUMENT PRINCIPLE</div><h2>零長度彈簧是什麼？設計目的與原理</h2>
+<div class="card"><p class="lead"><strong>零長度彈簧（zero-length spring）</strong>是指理想化地把彈簧的自然長度視為零，使彈簧張力與兩端間的總長度成正比，而不是與「超出自然長度的伸長量」成正比。它是拉科斯特－羅姆伯格（LaCoste–Romberg）重力儀的重要彈性元件概念。</p>
+<h3>1. 定義與一般彈簧的差異</h3><p>一般彈簧遵循虎克定律，張力可寫成 <em>F = k(L − L₀)</em>，其中 <em>L₀</em> 是自然長度。零長度彈簧的理想關係則為：</p><div class="formula">F = kL</div><p>也就是說，彈簧的力與兩端距離成正比，外推的力－長度直線通過原點。實際彈簧並非真的沒有材料長度，而是透過特殊製作與預張力設計，讓它在工作範圍內呈現近似零長度的特性。</p>
+<h3>2. 設計目的</h3><div class="grid"><div class="mini"><strong>提高重力靈敏度</strong>利用接近平衡、等效回復力變化較小的機構，使微小重力改變能轉換成可量測的位移或讀數變化。</div><div class="mini"><strong>建立長週期平衡系統</strong>零長度彈簧可配合槓桿幾何配置，形成近似無力矩變化或弱回復力的平衡狀態。</div><div class="mini"><strong>穩定量測微小變化</strong>重力儀需辨識極小的重力差異，彈簧系統可支撐高靈敏度的相對重力測量。</div></div>
+<h3>3. 運作原理</h3><p>在重力儀中，彈簧連接可動的樑或質量體。當當地重力改變時，質量體受到的重力矩改變，系統便偏離原本平衡。操作者調整量測機構，使樑回到指定基準位置；所需調整量便反映重力變化。零長度彈簧的力學特性與適當的槓桿幾何配置，能讓系統在工作範圍內保持高靈敏度。</p>
+<div class="callout"><strong>重點：</strong>「零長度」描述的是彈簧力學關係的理想化特性，不代表彈簧實體長度為零，也不等於彈簧常數 <em>k</em> 為零。</div>
+</div></section>
+<section class="section" id="bouguer"><div class="kicker">02 · GRAVITY ANOMALY</div><h2>布蓋重力異常：背斜與斷層上盤</h2>
+<div class="card"><p class="lead">重力異常反映測點下方不同岩體的密度與幾何分布。若地下存在相對高密度的岩層，且它比周圍環境更靠近測點，通常會產生正的重力效應。</p>
+<h3>1. 為什麼背斜可能呈現正異常？</h3><svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="背斜構造示意圖"><rect x="0" y="0" width="760" height="300" rx="14" fill="#f7fafb"/><path d="M35 92 Q190 92 270 45 Q380 -2 490 45 Q570 92 725 92" fill="none" stroke="#425d6d" stroke-width="3"/><path d="M35 120 Q190 120 270 82 Q380 30 490 82 Q570 120 725 120" fill="none" stroke="#78a8b0" stroke-width="15"/><path d="M35 170 Q190 170 270 137 Q380 95 490 137 Q570 170 725 170" fill="none" stroke="#d6a64b" stroke-width="22"/><path d="M35 220 Q190 220 270 195 Q380 155 490 195 Q570 220 725 220" fill="none" stroke="#3a8d83" stroke-width="26"/><path d="M380 20 L380 67" stroke="#176b87" stroke-width="3"/><path d="M371 57 L380 70 L389 57" fill="none" stroke="#176b87" stroke-width="3"/><text x="400" y="34" fill="#176b87" font-size="16">背斜軸部</text><text x="510" y="145" fill="#314b5a" font-size="15">較深部岩層</text><text x="510" y="193" fill="#314b5a" font-size="15">可能較高密度</text><text x="35" y="270" fill="#617383" font-size="14">示意：岩層向上拱起；實際異常符號取決於密度對比與構造幾何</text></svg><p>在常見的地質模型中，背斜使較深部、可能較高密度的岩層向上拱起，讓這些岩層更接近地表測點；若高密度岩層取代了原本較低密度的上覆岩層，測點受到的向下引力會增加，因此可能形成正重力異常。</p><p>簡單來說，背斜的正異常常與「較高密度地層上拱、埋藏深度變淺」有關，而不是因為背斜這個形狀本身必然增加重力。</p>
+<h3>2. 為什麼斷層上盤可能呈現正異常？</h3><svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="斷層上盤高密度岩層抬升示意圖"><rect width="760" height="300" rx="14" fill="#f7fafb"/><path d="M35 70 L365 70 L545 230 L725 230" stroke="#425d6d" stroke-width="3" fill="none"/><path d="M35 125 L365 125 L545 285 L725 285" stroke="#d6a64b" stroke-width="22" fill="none"/><path d="M35 190 L365 190 L545 350 L725 350" stroke="#3a8d83" stroke-width="25" fill="none"/><path d="M365 35 L545 195" stroke="#9b5b43" stroke-width="5" stroke-dasharray="8 6"/><path d="M440 75 L500 128" stroke="#176b87" stroke-width="3"/><path d="M489 124 L502 130 L499 115" stroke="#176b87" stroke-width="3" fill="none"/><text x="75" y="45" font-size="17" fill="#176b87">上盤（相對抬升）</text><text x="555" y="115" font-size="17" fill="#617383">下盤</text><text x="70" y="245" font-size="15" fill="#314b5a">高密度層位置較淺</text><text x="400" y="25" font-size="14" fill="#9b5b43">斷層面</text></svg><p>若斷層活動使上盤相對抬升，並讓較高密度的基盤或岩層更接近地表，或使上盤的高密度岩體與下盤低密度岩體並置，測點附近的質量分布便可能增加，因而出現正重力異常。</p><p>但「上盤」只表示斷層面上方的岩體，不代表它一定比較重。若上盤岩性較低密度、含有低密度沉積物，或構造幾何不同，也可能沒有正異常，甚至出現負異常。</p>
+<h3>3. 共同判讀原則</h3><div class="formula">重力異常的正負，取決於密度差 × 岩體體積與形狀 × 埋藏深度</div><ul><li><strong>正異常：</strong>相對高密度物質對測點的重力貢獻較大。</li><li><strong>負異常：</strong>相對低密度物質的影響較大，例如厚層低密度沉積物或空洞。</li><li><strong>判讀時：</strong>需同時考慮區域背景、地形改正、布蓋改正、岩性與構造，不宜只憑背斜或上盤名稱判斷。</li></ul>
+<div class="callout">此處的背斜與斷層圖為概念示意，並非特定測區的實測剖面。正異常是密度模型的結果，不是構造名稱的固定屬性。</div>
+</div></section>
+<section class="section" id="reflection"><div class="kicker">03 · LEARNING REFLECTION</div><h2>演講心得</h2>
+<div class="card"><span class="tag">演講心得初稿</span><span class="tag">待依演講資料校訂</span>
+<p>這次課程相關的演講與地球物理探勘學習，讓我重新理解到，地球物理測量並不是單純操作儀器、取得數值而已。從重力儀的設計原理，到測站資料的整理與異常判讀，每一個步驟都與物理原理、儀器特性及地下地質條件密切相關。</p>
+<p>其中，重力測量讓我印象深刻的地方，是儀器必須辨識非常微小的重力變化，因此機械結構與量測方法都需要精密設計。零長度彈簧的概念說明了儀器如何透過彈性元件與平衡機構，提高對微小變化的靈敏度。這也讓我體會到，理解儀器背後的物理原理，才能知道量測數據代表什麼，以及可能受到哪些因素影響。</p>
+<p>在資料解釋方面，背斜、斷層等地質構造與重力異常之間，並不是簡單的一對一關係。重力異常真正反映的是地下密度分布；相同的構造名稱，在不同岩性與地質背景下，可能產生不同的異常表現。因此，分析資料時不能只看圖形或異常正負，也必須結合地質背景、測量條件與改正程序，才能提出合理的解釋。</p>
+<p>整體而言，這些學習使我認識到地球物理探勘是一個從儀器、現地測量、資料處理到地質解釋彼此連結的過程。未來若再次進行測站量測或分析重力資料，我會更注意儀器原理、測量品質與資料背後的地質意義，而不是只把計算結果當成最後答案。</p>
+<p class="notice">編輯註：目前未取得演講投影片、講者資訊或演講紀錄，因此這篇先以本課程的重力測量與地球物理探勘主題撰寫為通用初稿，沒有杜撰講者姓名、演講案例或特定內容。提供演講資料後，可再改成真正對應該場演講的心得。</p>
+</div></section>
+</main><footer>Gravity Speak · 地球物理課程學習紀錄</footer>
+</body></html>
