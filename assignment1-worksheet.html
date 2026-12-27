@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作業一介紹｜學習單完成版</title>
+<style>
+body{font-family:system-ui,"Noto Sans TC",sans-serif;line-height:1.8;max-width:1000px;margin:30px auto;padding:0 20px;color:#203341;background:#f5f7f8}
+header,.card{background:white;border:1px solid #dce4e8;border-radius:16px;padding:24px;margin:18px 0}
+h1,h2{color:#176b87}h1{line-height:1.3}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}td,th{border:1px solid #d3dfe4;padding:9px;text-align:left;vertical-align:top}th{background:#e8f1f4}
+.note{background:#fbf7ed;border-left:4px solid #d6a64b;padding:12px 16px;margin:14px 0}
+button{background:#176b87;color:white;border:0;border-radius:9px;padding:11px 18px;font-size:15px;cursor:pointer}
+@media print{body{background:white;margin:0}.card,header{box-shadow:none;break-inside:avoid}button{display:none}}
+</style></head><body>
+<header><p>地球物理探勘實習｜作業一</p><h1>從重磁異常推測地下構造</h1><p>「作業一介紹」學習單｜完成版</p><p>姓名／學號：請自行填寫</p><button onclick="window.print()">列印／另存為 PDF</button></header>
+<section class="card"><h2>資料與模型摘要</h2><p>測區為 20 km × 20 km 平坦區域。P–P' 剖面由 P(2.0,17.5) km 指向 P'(18.0,4.75) km，長約 20.46 km，距離自 P 起算。鑽井 W1 位於 (2.5,12.0) km，深度 1.00 km 處遇基盤。沉積層密度約 2.30 g/cm³、磁感率近 0；基盤密度約 2.67 g/cm³、磁感率約 0.012 SI。</p></section>
+<section class="card"><h2>第 1 題｜描述主要異常</h2><table><tr><th>異常</th><th>位置與特徵</th><th>初步解釋</th></tr>
+<tr><td>A1</td><td>約(4.5,15.5) km；剖面 x≈3.2 km。正重力約+9.3 mGal，磁力強烈正負偶極約+143／−121 nT。</td><td>高密度且具磁性的侵入體。</td></tr>
+<tr><td>A2</td><td>A1北側負磁異常。</td><td>可能為A1同一磁性體的偶極負瓣，不必另設物體。</td></tr>
+<tr><td>A3</td><td>剖面 x≈9.71 km 長條重力梯度帶，曲線由高值轉低值。</td><td>F1主斷層，基盤往P'側下陷。</td></tr>
+<tr><td>A4</td><td>剖面 x≈11.86 km 地塹內局部正重力起伏、磁力反應弱。</td><td>密度較高、磁感率近零的石灰岩體。</td></tr>
+<tr><td>A5</td><td>剖面 x≈13.59 km 重力梯度方向反轉。</td><td>F2地塹東緣斷層。</td></tr>
+<tr><td>A6</td><td>剖面 x≈19.70 km 測線末端次級梯度。</td><td>F3階梯斷層，端點約束較弱。</td></tr>
+<tr><td>A7</td><td>測區西南部寬緩正磁異常。</td><td>可能為深部磁性基盤變化，未由本剖面模型完整約束。</td></tr></table>
+<p class="note">地圖異常中心與寬度為依題目圖件的近似判讀；磁力正、負瓣不應直接視為兩個不同物體。</p></section>
+<section class="card"><h2>第 2 題｜斷層判釋</h2><table><tr><th>斷層</th><th>x₀ (km)</th><th>落差 t (km)</th><th>中點深度 z (km)</th><th>右側基盤變化與解釋</th></tr>
+<tr><td>F1</td><td>9.71</td><td>1.05</td><td>1.525</td><td>往P'側下陷1.05 km，為地塹西緣；Δρ=−0.37 g/cm³、Δχ=−0.012 SI。</td></tr>
+<tr><td>F2</td><td>13.59</td><td>0.39</td><td>1.855</td><td>往P'側抬升0.39 km，為地塹東緣；Δρ=+0.37、Δχ=+0.012。</td></tr>
+<tr><td>F3</td><td>19.70</td><td>0.32</td><td>1.500</td><td>往P'側再抬升0.32 km，形成東側階梯；Δρ=+0.37、Δχ=+0.012。</td></tr></table>
+<p>W1 在 1.00 km 深度遇基盤，位於 F1 西側斷塊。依相鄰斷層連續性推算基盤頂深度：F1 左側 1.00 km、右側 2.05 km；F2 左側 2.05 km、右側 1.66 km；F3 左側 1.66 km、右側 1.34 km。F1 與 F2 共同形成地塹，F3 使東側基盤再度階梯式抬升。</p>
+<p>無限板初估公式 Δg=41.94×Δρ×t：F1 約 −16.29 mGal；F2 約 +6.05 mGal；F3 約 +4.96 mGal。此為理想遠場平台差初估，最後落差採 Excel 正演驗證值。斷層走向依圖面梯度帶約為西南—東北向；圖示位置是基盤深度附近的構造位置，不等於地表斷層跡線。</p></section>
+<section class="card"><h2>第 3 題｜異常體判釋</h2><table><tr><th>異常體</th><th>形狀</th><th>x₀／z／R (km)</th><th>Δρ (g/cm³)</th><th>Δχ (SI)</th><th>岩性推論</th></tr>
+<tr><td>B1（A1）</td><td>球</td><td>3.19／1.87／1.56</td><td>+0.355</td><td>+0.023</td><td>安山岩／玄武岩侵入體等效模型。正重力表示密度較高，強磁偶極表示磁感率較高；跨越沉積層與基盤，故採等效物性差。</td></tr>
+<tr><td>B2（A4）</td><td>球</td><td>11.86／1.31／0.89</td><td>+0.400</td><td>0</td><td>石灰岩體。密度高於沉積層，可產生正重力；磁感率近零，故磁異常不明顯。</td></tr></table>
+<p>只出現在重力圖的異常，可能是密度差明顯但磁感率差很小（如石灰岩）；只出現在磁力圖的異常，則可能密度相近但磁感率差明顯。中低緯度磁異常常呈一正一負偶極，峰值不一定位於磁性體正上方，應綜合正負瓣、等值線與重力異常判定物體中心。</p>
+<p>B1 中心深度 1.87 km、半徑 1.56 km；B2 中心深度 1.31 km、半徑 0.89 km。B1 尺度較大，B2 較小且較淺。球體重力半高半寬約為 0.77z，可作粗略深度估計，但需先扣除斷層背景。</p></section>
+<section class="card"><h2>第 4 題｜地下構造模型與正演驗證</h2><p>平面上主要斷層帶呈西南—東北向，P–P' 依序穿過 F1、F2、F3。B1 位於剖面西北端附近，推測為高密度、高磁感率侵入體；B2 位於 F1、F2 之間的地塹內，推測為石灰岩體。沿 P–P' 的基盤頂深度概化為：F1西側1.00 km；F1–F2間2.05 km；F2–F3間1.66 km；F3以東1.34 km。</p>
+<table><tr><th>模型</th><th>完成檔參數</th></tr>
+<tr><td>F1</td><td>x₀=9.71 km；t=1.05 km；z=1.525 km；Δρ=−0.37；Δχ=−0.012</td></tr>
+<tr><td>F2</td><td>x₀=13.59 km；t=0.39 km；z=1.855 km；Δρ=+0.37；Δχ=+0.012</td></tr>
+<tr><td>F3</td><td>x₀=19.70 km；t=0.32 km；z=1.500 km；Δρ=+0.37；Δχ=+0.012</td></tr>
+<tr><td>B1球體</td><td>x₀=3.19 km；z=1.87 km；R=1.56 km；Δρ=+0.355；Δχ=+0.023</td></tr>
+<tr><td>B2球體</td><td>x₀=11.86 km；z=1.31 km；R=0.89 km；Δρ=+0.400；Δχ=0</td></tr></table>
+<table><tr><th>擬合指標</th><th>結果</th><th>工作表建議目標</th></tr>
+<tr><td>重力 RMS</td><td><b>0.194 mGal</b></td><td>約0.5 mGal以下</td></tr>
+<tr><td>磁力 RMS</td><td><b>8.185 nT</b></td><td>約15 nT以下</td></tr></table>
+<p>重力觀測與計算曲線幾乎重疊；磁力亦重現主要偶極與背景趨勢，但剖面前段約 2.7–4.6 km 仍有較明顯局部殘差。重力殘差約 −0.432 至 +0.460 mGal；磁力殘差約 −23.28 至 +27.30 nT。磁力較大殘差可能與 B1 幾何形狀、磁感率分布或磁化方向簡化有關。</p></section>
+<section class="card"><h2>第 5 題｜討論與結論</h2><p>較有把握的是 F1、F2 構成地塹，以及 B1 為高密度、高磁感率侵入體。重力平面梯度、剖面階梯與磁力偶極互相支持；W1 在 1.00 km 遇基盤，也提供西側斷塊深度約束。</p><p>較沒把握的是靠近測線端點的 F3 位置與落差，以及 B2 的確切形狀、岩性。F3 缺乏完整兩側平台，邊界效應較大；B2 的正重力、弱磁力支持石灰岩，但其他高密度、低磁感率岩體也可能產生類似結果。不同深度、半徑與物性差可能擬合出相似曲線，這是反演非唯一性。</p><p>建議在 F1、F2 附近增加鑽井，確認基盤頂深度；沿斷層帶加密重磁測線並將 F3 測線延伸至測區外；以地震折射／反射、電阻率或大地電磁探測增加速度與電性約束；並對岩心量測密度、磁感率與自然殘磁，檢驗只考慮感應磁化的假設。</p><p><b>結論：</b>三條階梯斷層與兩個球狀異常體可建立合理的 P–P' 剖面模型。重力 RMS 0.194 mGal、磁力 RMS 8.185 nT，均達到題目建議標準。重磁聯合判釋能縮小地下構造的可能範圍，但仍受幾何簡化、資料內插、殘磁未納入及反演非唯一性限制。</p>
+<div class="note">地圖異常位置為依題目圖件的近似判讀；模型參數及 RMS 依完成版 Excel。繳交前請補姓名、學號，並確認老師要求的圖件標註。</div></section></body></html>
