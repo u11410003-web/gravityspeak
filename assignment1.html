@@ -1,58 +1,65 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="作業一：P–P' 剖面布蓋重力異常與總磁力異常建模、參數與 RMS 誤差分析。">
-<title>作業一｜剖面重磁試算分析</title>
+<meta name="description" content="作業一：依更新版重磁試算 Excel，判釋兩條主要斷層與四個平面異常體。">
+<title>作業一｜更新版剖面重磁試算分析</title>
 <style>
 :root{--ink:#182b3a;--muted:#617383;--paper:#f5f7f8;--line:#dce4e8;--blue:#176b87;--teal:#3a8d83;--gold:#d6a64b}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Noto Sans TC",sans-serif}
-header{background:linear-gradient(125deg,#102b3d,#176b87);color:#fff;padding:52px max(5vw,22px)}header a{color:#e2f2f4}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.2;margin:.4rem 0}header p{max-width:820px;color:#d9e9ed}
+header{background:linear-gradient(125deg,#102b3d,#176b87);color:#fff;padding:52px max(5vw,22px)}header a{color:#e2f2f4}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.2;margin:.4rem 0}header p{max-width:850px;color:#d9e9ed}
 main{width:min(1080px,92vw);margin:34px auto 80px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3.5vw,30px);margin:18px 0;box-shadow:0 8px 26px #1833420a}
 h2{font-size:1.7rem;margin:.2rem 0 1rem}h3{font-size:1.15rem;margin:1.4rem 0 .4rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{background:#eef5f6;padding:16px;border-radius:13px}.metric b{display:block;font-size:1.65rem;color:var(--blue);line-height:1.35}.metric span{font-size:.88rem;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:.94rem;margin:12px 0}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f0f5f6}td.num{text-align:right;font-variant-numeric:tabular-nums}
-.plot{width:100%;height:auto;display:block;background:#f8fafb;border-radius:12px;margin:12px 0}.note{background:#fbf7ed;border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}.tag{display:inline-block;border-radius:999px;background:#e7f2f4;color:#176b87;padding:3px 10px;font-size:.8rem;margin:0 6px 6px 0}
+table{width:100%;border-collapse:collapse;font-size:.94rem;margin:12px 0}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f0f5f6}.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{background:#fbf7ed;border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}.tag{display:inline-block;border-radius:999px;background:#e7f2f4;color:#176b87;padding:3px 10px;font-size:.8rem;margin:0 6px 6px 0}
 footer{text-align:center;color:#82919a;border-top:1px solid var(--line);padding:25px}a{color:var(--blue)}li{margin:.35rem 0}
 </style></head><body>
-<header><p>GEOPHYSICS FIELDWORK · ASSIGNMENT 01</p><h1>剖面重磁試算分析</h1><p>剖面 P–P' 地下構造模型：以斷層階梯與球狀異常體，分別計算布蓋重力異常及總磁力異常，並與觀測資料比較。</p><p><a href="index.html">← 返回重力探勘學習紀錄首頁</a></p></header>
+<header><p>GEOPHYSICS FIELDWORK · ASSIGNMENT 01</p><h1>從重磁異常推測地下構造</h1><p>更新版分析：以兩條主要斷層 F1、F2，以及平面異常體 1、2、3、4 解釋測區重力與總磁力異常；剖面正演採用更新版 Excel 參數。</p><p><a href="index.html">← 返回重力探勘學習紀錄首頁</a>　·　<a href="assignment1-worksheet.html">作業一介紹學習單</a></p></header>
 <main>
-<section class="card"><span class="tag">分析依據：作業一_剖面重磁試算_完成.xlsx</span><span class="tag">觀測點：205 點</span><span class="tag">測線：0–20.4 km</span>
-<h2>一、分析目的與方法</h2><p>本作業將 P–P' 剖面地下構造簡化為幾何形狀，利用各構造的理論重力與磁力效應，依<strong>疊加原理</strong>計算整條測線的預測異常，再與觀測到的布蓋重力異常及總磁力異常比較。距離自 P 點起算，朝 P' 方向增加；觀測資料間距為 0.1 km。</p>
-<p>模型分成兩部分：斷層以階梯狀界面表示，異常體以球體近似。重力主要受密度差 Δρ 控制；磁力則以磁感率差 Δχ 及剖面方向相對地磁場的方向係數計算。本試算表只計算感應磁化，未納入殘磁。</p>
-</section>
-<section class="card"><h2>二、模型參數與地質解釋</h2>
-<h3>（一）斷層模型</h3><table><thead><tr><th>構造</th><th>位置 x₀ (km)</th><th>落差 t (km)</th><th>中點深度 z (km)</th><th>Δρ (g/cm³)</th><th>Δχ (SI)</th><th>模型說明</th></tr></thead><tbody>
-<tr><td>F1 主斷層</td><td class="num">9.71</td><td class="num">1.05</td><td class="num">1.525</td><td class="num">−0.37</td><td class="num">−0.012</td><td>東南側（往 P'）下陷；Δρ = 沉積層 2.30 − 基盤 2.67，磁感率差以 0 − 0.012 表示。</td></tr>
-<tr><td>F2 地塹東緣</td><td class="num">13.59</td><td class="num">0.39</td><td class="num">1.855</td><td class="num">+0.37</td><td class="num">+0.012</td><td>東南側相對抬升，與 F1 所形成的地塹幾何相接。</td></tr>
-<tr><td>F3 階梯斷層</td><td class="num">19.70</td><td class="num">0.32</td><td class="num">1.500</td><td class="num">+0.37</td><td class="num">+0.012</td><td>東南側再抬升，構成階梯狀變化；位置接近剖面末端，模型約束較弱。</td></tr></tbody></table>
-<p>F1 的負密度差與負磁感率差，代表斷層東南側以較低密度、較低磁感率的沉積層取代基盤；F2、F3 的正差值則表示相反方向的界面材料對比。三組階梯共同描述地塹及其東側階梯式基盤起伏。</p>
-<h3>（二）地下異常體模型</h3><table><thead><tr><th>異常體</th><th>形狀</th><th>中心位置 x₀ (km)</th><th>中心深度 z (km)</th><th>半徑 R (km)</th><th>Δρ (g/cm³)</th><th>Δχ (SI)</th><th>地質解釋</th></tr></thead><tbody>
-<tr><td>異常體 1</td><td>球</td><td class="num">3.19</td><td class="num">1.87</td><td class="num">1.56</td><td class="num">+0.355</td><td class="num">+0.023</td><td>以安山岩／玄武岩侵入體作等效近似；跨越沉積層與基盤，因此 Δρ、Δχ 是整體等效值。</td></tr>
-<tr><td>異常體 4</td><td>球</td><td class="num">11.86</td><td class="num">1.31</td><td class="num">0.89</td><td class="num">+0.400</td><td class="num">0</td><td>地塹沉積層內的石灰岩體，密度差以 2.70 − 2.30 = +0.40 g/cm³ 表示，磁性差近似為 0。</td></tr></tbody></table>
-<p>異常體 1 的正密度差及正磁感率差，能同時對重力與磁力曲線產生局部響應；異常體 4 主要用來解釋地塹內的局部正重力效應，不額外增加磁異常。</p>
-<div class="note"><strong>模型限制：</strong>球體與階梯斷層是簡化幾何模型，並不代表地下岩體真實邊界必然是球形或直線階梯。參數應視為能重現觀測趨勢的等效模型，而非唯一的地下地質解答。</div>
-</section>
-<section class="card"><h2>三、重力異常結果</h2><div class="grid"><div class="metric"><b>0.194 mGal</b><span>重力 RMS 誤差</span></div><div class="metric"><b>−11.12 至 +9.32</b><span>觀測布蓋重力異常範圍（mGal）</span></div><div class="metric"><b>−10.81 至 +9.23</b><span>模型計算重力異常範圍（mGal）</span></div></div>
-<h3>觀測值與計算值比較</h3>
-<svg class="plot" viewBox="0 0 800 280" role="img" aria-label="布蓋重力異常觀測與計算比較"><rect width="800" height="280" rx="12" fill="#f8fafb"/><path d="M60 238H780 M60 186H780 M60 134H780 M60 82H780 M60 30H780" stroke="#dfe7ea"/><g fill="#617383" font-size="12" text-anchor="end"><text x="51" y="242">−12</text><text x="51" y="190">−6</text><text x="51" y="138">0</text><text x="51" y="86">6</text><text x="51" y="34">10</text></g><g stroke="#edf1f3"><path d="M60 30V238 M240 30V238 M420 30V238 M600 30V238 M780 30V238"/></g><g fill="#617383" font-size="12" text-anchor="middle"><text x="60" y="265">0</text><text x="240" y="265">5</text><text x="420" y="265">10</text><text x="600" y="265">15</text><text x="780" y="265">20</text></g><polyline points="60,120.6 96,110.2 132,75.6 168,40.5 204,57.7 240,108.5 276,128.1 312,140.6 348,152.3 384,172.8 420,198.7 456,202.4 492,196.1 528,219.4 564,229.6 600,222.6 636,221 672,221.2 708,218.8 744,209.8 780,199.3" fill="none" stroke="#176b87" stroke-width="2.6"/><polyline points="60,123.4 96,109.2 132,76.7 168,38.6 204,61.6 240,104.5 276,127.9 312,141.5 348,154.3 384,173.1 420,197.7 456,203.5 492,195.6 528,219.7 564,226.8 600,224.9 636,222.4 672,219.9 708,216.3 744,210.1 780,200.6" fill="none" stroke="#d6a64b" stroke-width="2.6"/><path d="M65 15h22" stroke="#176b87" stroke-width="3"/><text x="93" y="19" fill="#314b5a" font-size="12">觀測</text><path d="M230 15h22" stroke="#d6a64b" stroke-width="3"/><text x="258" y="19" fill="#314b5a" font-size="12">計算</text><text x="400" y="279" text-anchor="middle" fill="#617383" font-size="12">距離 P 點（km）</text></svg>
-<p>觀測與計算曲線幾乎重疊，模型成功重現剖面前段的正重力高值，以及中後段逐漸轉為負值的背景變化。兩條曲線在全線的相關係數約 <strong>0.9995</strong>。重力基準值設定為 <strong>−0.85 mGal</strong>，用以調整計算曲線的整體零點。</p>
-<p>重力殘差定義為「觀測 − 計算」，範圍約 −0.432 至 +0.460 mGal，平均接近 0。最大正殘差約出現在 2.4 km，最大負殘差約出現在 5.1 km；整體沒有長距離持續偏正或偏負的情形，表示主要背景構造已被模型捕捉。</p>
-</section>
-<section class="card"><h2>四、磁力異常結果</h2><div class="grid"><div class="metric"><b>8.185 nT</b><span>磁力 RMS 誤差</span></div><div class="metric"><b>−120.8 至 +142.7</b><span>觀測總磁力異常範圍（nT）</span></div><div class="metric"><b>−107.1 至 +128.5</b><span>模型計算總磁力異常範圍（nT）</span></div></div>
-<h3>觀測值與計算值比較</h3>
-<svg class="plot" viewBox="0 0 800 280" role="img" aria-label="總磁力異常觀測與計算比較"><rect width="800" height="280" rx="12" fill="#f8fafb"/><path d="M60 238H780 M60 186H780 M60 134H780 M60 82H780 M60 30H780" stroke="#dfe7ea"/><g fill="#617383" font-size="12" text-anchor="end"><text x="51" y="242">−140</text><text x="51" y="190">−68</text><text x="51" y="138">5</text><text x="51" y="86">78</text><text x="51" y="34">150</text></g><g stroke="#edf1f3"><path d="M60 30V238 M240 30V238 M420 30V238 M600 30V238 M780 30V238"/></g><g fill="#617383" font-size="12" text-anchor="middle"><text x="60" y="265">0</text><text x="240" y="265">5</text><text x="420" y="265">10</text><text x="600" y="265">15</text><text x="780" y="265">20</text></g><polyline points="60,146.7 96,173.2 132,224.2 168,140.1 204,46.9 240,79.3 276,116.9 312,121.4 348,125 384,116.9 420,116.9 456,130.3 492,143.1 528,147.9 564,151 600,145.2 636,137.5 672,137.8 708,144.9 744,149.6 780,144.8" fill="none" stroke="#176b87" stroke-width="2.6"/><polyline points="60,156.1 96,178.5 132,212.9 168,149.7 204,45.4 240,81.8 276,113.1 312,123.2 348,122.4 384,114.4 420,113.8 456,127.5 492,137.8 528,144.3 564,146.1 600,144.2 636,142.9 672,143 708,144.4 744,147.5 780,148.1" fill="none" stroke="#d6a64b" stroke-width="2.6"/><path d="M65 15h22" stroke="#176b87" stroke-width="3"/><text x="93" y="19" fill="#314b5a" font-size="12">觀測</text><path d="M230 15h22" stroke="#d6a64b" stroke-width="3"/><text x="258" y="19" fill="#314b5a" font-size="12">計算</text><text x="400" y="279" text-anchor="middle" fill="#617383" font-size="12">距離 P 點（km）</text></svg>
-<p>磁力曲線整體趨勢吻合，相關係數約 <strong>0.9844</strong>。模型重現了前段強烈的負、正磁異常轉換，以及後續較平緩的變化。磁力基準值設定為 <strong>−2.6 nT</strong>。</p>
-<p>磁力殘差約介於 −23.28 至 +27.30 nT。較明顯的局部差異集中在剖面前段約 2.7–4.6 km：例如 3.6 km 附近出現約 −23.28 nT 的負殘差，4.5 km 附近則出現約 +27.30 nT 的正殘差。這表示前段磁性異常體的形狀、位置、磁化方向或磁感率分布仍可能過度簡化。</p>
-</section>
-<section class="card"><h2>五、模型評估與討論</h2>
-<table><thead><tr><th>比較項目</th><th>工作表建議目標</th><th>完成檔結果</th><th>評估</th></tr></thead><tbody>
-<tr><td>重力 RMS</td><td>約 0.5 mGal 以下；0.2–0.3 已很好</td><td>0.194 mGal</td><td>達到良好擬合</td></tr>
-<tr><td>磁力 RMS</td><td>約 15 nT 以下；10 nT 左右已很好</td><td>8.185 nT</td><td>達到良好擬合</td></tr>
-<tr><td>重力殘差</td><td>不應長距離同方向偏移</td><td>−0.432 至 +0.460 mGal</td><td>小且分布相對均衡</td></tr>
-<tr><td>磁力殘差</td><td>強、淺磁性體附近可能較大</td><td>−23.28 至 +27.30 nT</td><td>前段仍有局部未擬合特徵</td></tr></tbody></table>
-<p>兩種資料的 RMS 都低於試算表建議值，顯示三個斷層與兩個球狀異常體的組合已足以解釋剖面主要異常。重力擬合尤其好，反映斷層界面與密度差的配置能合理描述區域性的密度結構；磁力雖達到建議門檻，但對地下幾何形狀與磁化方向更敏感，前段仍有正負交替的殘差。</p>
-<p>若要再改善磁力結果，應優先回頭檢查 2.5–5 km 區間的異常體位置、半徑、磁感率差，以及球體近似是否合理；但不宜只為降低 RMS 而任意增加異常體。應同時檢查新增模型是否具有地質合理性，以及重力曲線是否仍維持良好擬合。</p>
-<div class="note">磁力模型採用工作表提供的中壢地磁場參數（IGRF-14，2026 年 12 月）：總場 F = 45,750 nT、傾角 I = 37.7°、偏角 D = −5°，剖面方位角 128.55°。結果依賴這組方向參數及「僅感應磁化」的假設。</div>
-</section>
-<section class="card"><h2>六、結論</h2>
-<ol><li>本剖面以三組階梯狀斷層（F1、F2、F3）及兩個球狀異常體建立重磁模型，並依疊加原理計算理論異常。</li><li>重力 RMS 為 0.194 mGal，觀測與計算曲線高度吻合，顯示模型中的基盤起伏、地塹沉積層與局部高密度岩體能合理解釋布蓋重力異常。</li><li>磁力 RMS 為 8.185 nT，亦達到工作表建議標準；但前段 2.7–4.6 km 仍有較大的局部殘差，可能與磁性異常體幾何、磁感率或磁化方向簡化有關。</li><li>重磁資料具有互補性：重力主要約束密度分布，磁力則對磁性物質與其方向更敏感。兩者共同判讀，可比單獨使用一種資料更完整地限制地下模型。</li></ol>
-<p class="muted">資料來源：使用者提供的「作業一_剖面重磁試算.xlsx」及「作業一_剖面重磁試算_完成.xlsx」。RMS 與曲線統計值依完成檔公式重新計算；圖中曲線以 1 km 間隔抽樣呈現，RMS、極值及殘差位置則使用全數 205 個測點計算。</p>
-</section></main><footer>Gravity Speak · 作業一｜剖面重磁試算分析</footer></body></html>
+<section class="card"><span class="tag">資料依據：作業一_報告_U11410003.docx</span><span class="tag">更新版：作業一_剖面重磁試算_更新.xlsx</span><span class="tag">剖面測點：203 點（0.2–20.4 km）</span>
+<h2>一、分析範圍與方法</h2><p>測區為 20 km × 20 km。P–P′ 剖面由 P(2.0, 17.5) km 指向 P′(18.0, 4.75) km，長約 20.46 km，距離自 P 起算。W1 在 1.00 km 深度遇基盤，位於 F1 西北側斷塊。模型以階梯函數表示斷層基盤落差，以球體近似剖面上的局部異常體，分別計算布蓋重力異常與總磁力異常。</p>
+<p>重力主要受密度差 Δρ 控制，磁力主要受磁感率差 Δχ 與地磁場方向影響。本次試算採感應磁化假設，未納入自然殘磁；模型形狀是等效近似，不代表地下界面必然為直立斷層或完全球體。</p></section>
+<section class="card"><h2>二、主要平面異常</h2>
+<table><thead><tr><th>編號</th><th>位置（km）</th><th>重磁特徵</th><th>形狀／尺度</th><th>初步解釋</th></tr></thead><tbody>
+<tr><td>1</td><td>(4.5, 15.5)</td><td>重力正異常約 +9.5 mGal；磁力南正北負，剖面約 +143／−120 nT</td><td>近圓形；重力半寬約 1.3 km</td><td>高密度、高磁感率侵入體，推測安山岩／玄武岩</td></tr>
+<tr><td>2</td><td>約 (2.5, 7.0)</td><td>磁力明顯、重力不突出；南正北負，約 +65／−25 nT</td><td>長橢圓，西北—東南向；長軸約 6 km</td><td>蛇紋岩；磁性強而密度與基盤接近。未通過 P–P′，未納入剖面正演</td></tr>
+<tr><td>3</td><td>(15.6, 6.5)</td><td>扣除斷層背景後重力約 −2.5 mGal；磁力弱，方向與高磁感率體相反</td><td>寬緩近圓形；半寬約 2.0 km</td><td>深部低密度、低磁感率熱液換質帶；也需保留其他解釋可能</td></tr>
+<tr><td>4</td><td>(11.0, 9.4)</td><td>相對地塹背景重力約 +6 mGal；無明顯磁異常</td><td>近圓形，略呈北北東向；半寬約 1.4 km</td><td>高於沉積層密度、磁感率近零的石灰岩體</td></tr>
+<tr><td>F1</td><td>(4.0, 0) 至 (14.0, 20)</td><td>重力階梯向東南降低；磁力沿線呈正變化</td><td>線性梯度帶，約 N27°E</td><td>主要斷層，東南側基盤下陷</td></tr>
+<tr><td>F2</td><td>(8.8, 0) 至 (18.8, 20)</td><td>重力階梯向東南升高；磁力沿線呈負變化</td><td>線性梯度帶，約 N27°E</td><td>地塹東緣，東南側基盤抬升</td></tr>
+</tbody></table>
+<div class="note">平面位置與異常幅度依報告圖件色階判讀，屬近似值；剖面模型參數則採更新版 Excel。磁力正負瓣是磁化體的偶極響應，不能直接當成兩個獨立物體。</div></section>
+<section class="card"><h2>三、斷層與基盤構造</h2>
+<p>判釋測區有兩條主要斷層，走向皆約 N27°E。F1 東南側基盤較深，F2 西北側基盤較深，因此兩條斷層之間形成地塹。報告所畫位置代表基盤深度附近的構造位置，不等於地表斷層跡線。</p>
+<table><thead><tr><th>斷層</th><th>x₀ (km)</th><th>落差 t (km)</th><th>中點深度 z (km)</th><th>方向與基盤頂深度</th><th>Δρ (g/cm³)</th><th>Δχ (SI)</th></tr></thead><tbody>
+<tr><td>F1</td><td>9.71</td><td>1.05</td><td>1.525</td><td>往 P′（東南）下陷；左側 1.00 km、右側 2.05 km</td><td>−0.37</td><td>−0.012</td></tr>
+<tr><td>F2</td><td>14.39</td><td>0.68</td><td>1.710</td><td>往 P′（東南）抬升；左側 2.05 km、右側 1.37 km</td><td>+0.37</td><td>+0.012</td></tr>
+</tbody></table>
+<h3>無限板初估與 Excel 驗證</h3><p>沉積層與基盤密度差 Δρ = 2.67 − 2.30 = 0.37 g/cm³，因此 2πGΔρ 約 15.52 mGal/km。依平面圖讀值，F1 初估落差約 0.84 km，F2 約 0.39 km；由 W1 基盤深度 1.00 km 推得地塹約 1.84 km、東南斷塊約 1.45 km。</p><p>更新版 Excel 正演驗證後，採用 F1 = 1.05 km、F2 = 0.68 km；各斷塊基盤頂深度依序為西北側 1.00 km、地塹 2.05 km、東南側 1.37 km。兩組估計不同是合理的，因地塹寬度有限，槽部重力值同時受兩側斷層影響，無限板近似會低估落差。</p></section>
+<section class="card"><h2>四、剖面異常體模型</h2>
+<table><thead><tr><th>平面編號</th><th>剖面模型</th><th>x₀ (km)</th><th>中心深度 z (km)</th><th>半徑 R (km)</th><th>Δρ (g/cm³)</th><th>Δχ (SI)</th><th>物性差的參考背景</th></tr></thead><tbody>
+<tr><td>1</td><td>球體</td><td>3.19</td><td>1.87</td><td>1.56</td><td>+0.355</td><td>+0.023</td><td>跨沉積層與基盤，採等效物性差；推測安山岩／玄武岩侵入體</td></tr>
+<tr><td>4</td><td>球體</td><td>11.86</td><td>1.31</td><td>0.89</td><td>+0.40</td><td>0</td><td>主要位於地塹沉積層內，物性差以石灰岩減沉積層估算</td></tr>
+<tr><td>3</td><td>球體</td><td>17.46</td><td>2.86</td><td>1.38</td><td>−0.35</td><td>−0.010</td><td>中心深於東南側基盤頂 1.37 km，採熱液換質岩減基盤的物性差</td></tr>
+</tbody></table>
+<p>平面異常 2 推測為蛇紋岩，磁力異常明顯但重力不突出；它不在 P–P′ 剖面上，因此沒有列入這組剖面球體參數。異常 3 是深部低密度、低磁感率模型，報告採熱液換質帶解釋，但它與第三條小斷層模型的正演結果相近，仍有反演非唯一性。</p>
+<div class="note">異常體編號依報告平面圖使用 1、2、3、4；Excel 表格列序則為異常體 1、2、3，其中 Excel「異常體 2」對應報告平面異常 4（石灰岩）。本頁以平面編號為主，避免混淆。</div></section>
+<section class="card"><h2>五、正演驗證結果</h2><div class="grid">
+<div class="metric"><b>0.1813 mGal</b><span>重力 RMS 誤差</span></div>
+<div class="metric"><b>7.8638 nT</b><span>磁力 RMS 誤差</span></div>
+<div class="metric"><b>−0.80 mGal</b><span>重力基準值</span></div>
+<div class="metric"><b>−2.5 nT</b><span>磁力基準值</span></div>
+</div>
+<table><thead><tr><th>指標</th><th>更新版結果</th><th>建議停止標準</th><th>判讀</th></tr></thead><tbody>
+<tr><td>重力 RMS</td><td>0.1813 mGal</td><td>約 0.5 mGal 以下</td><td>擬合良好</td></tr>
+<tr><td>磁力 RMS</td><td>7.8638 nT</td><td>約 15 nT 以下</td><td>擬合良好</td></tr>
+<tr><td>重力殘差</td><td>約 ±0.5 mGal</td><td>不應長距離同方向偏移</td><td>整體吻合</td></tr>
+<tr><td>磁力殘差</td><td>約 ±25 nT</td><td>強、淺磁性體附近可有局部殘差</td><td>主要差異集中於異常體 1 附近</td></tr>
+</tbody></table>
+<p>更新版模型能重現整體重磁異常趨勢、F1–F2 地塹階梯，以及異常體 4 在地塹內造成的局部重力高。較明顯的不吻合處集中在距 P 約 1.5–5 km 的異常體 1 附近：重力殘差約 ±0.5 mGal，磁力殘差約 ±25 nT，可能與球形近似及 500 m 網格內插有關。</p>
+<p>Excel 的斷層合計高／低值為 −1.2／−12.0 mGal；與平面圖平台及地塹槽部讀值仍有約 1 mGal 以內差異，可能因剖面端點距 F1 有限、尚未達到平台值，以及直立階梯模型的簡化。</p></section>
+<section class="card"><h2>六、模型討論與結論</h2>
+<h3>較有把握的判斷</h3><p>F1、F2 的位置與走向，以及兩者構成地塹的判釋較有把握，因為重力梯度帶貫穿測區，且重磁異常互相呼應。異常體 1 同時具有強烈正重力與磁力偶極，支持高密度、高磁感率侵入體的解釋。</p>
+<h3>較不確定的判斷</h3><ul><li>異常體 3 究竟是熱液換質帶，或第三條小斷層造成，兩種模型的 RMS 很接近。</li><li>異常體 2 只有明顯磁力異常、未做剖面正演，深度與形狀約束較弱，也不能排除殘磁影響。</li><li>直立階梯模型無法判斷斷層傾角；球體半徑、深度與物性差也可能互相補償。</li></ul>
+<h3>後續探勘建議</h3><ul><li>在異常體 3 上方約 (15.6, 6.5) km 鑽井至 2.5 km 以上，確認是否為換質岩並量測密度、磁感率。</li><li>在地塹內約 (9, 4) km 鑽井，驗證基盤深度約 2 km。</li><li>沿 P–P′ 進行反射震測，以約束斷層傾角及第三條斷層是否存在；以大地電磁法檢查異常體 3 是否呈低電阻。</li><li>在異常體 2 與剖面附近加密重磁測點，並採樣量測自然殘磁。</li></ul>
+<p><strong>結論：</strong>更新版採兩條主要斷層 F1、F2，形成地塹；剖面異常體 1、3、4 分別以高磁性侵入體、深部熱液換質帶及石灰岩等效球體表示。重力 RMS 0.1813 mGal、磁力 RMS 7.8638 nT，均低於題目建議停止標準。重磁聯合判釋能限制地下模型，但仍受幾何簡化、網格內插、殘磁未納入及反演非唯一性影響。</p>
+<p class="muted">資料來源：使用者提供的更新版作業報告與 Excel。數值採 Excel 儲存格中的正演參數與 RMS；平面異常位置及幅度為報告圖件判讀值。</p></section>
+</main><footer>Gravity Speak · 作業一｜更新版剖面重磁試算分析</footer></body></html>
