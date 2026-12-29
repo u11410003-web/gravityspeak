@@ -15,7 +15,7 @@ a{color:var(--blue)}ul{padding-left:1.3rem}li{margin:.35rem 0}
 </style>
 </head>
 <body>
-<header><div class="eyebrow">GEOPHYSICS FIELD NOTES · 2026</div><h1>重力探勘學習紀錄</h1><p>從重力儀的彈簧系統，到地下構造造成的重力變化，整理課堂延伸問題與學習反思。</p><nav><a href="#spring">零長度彈簧</a><a href="#bouguer">布蓋重力異常</a><a href="#reflection">演講心得</a><a href="assignment1.html">作業一分析</a><a href="data/作業一_報告_U11410003.docx" download>下載作業一 Word 報告</a><a href="assignment1-worksheet.html" download="作業一介紹_學習單完成版.html">下載作業一學習單</a></nav></header>
+<header><div class="eyebrow">GEOPHYSICS FIELD NOTES · 2026</div><h1>重力探勘學習紀錄</h1><p>從重力儀的彈簧系統，到地下構造造成的重力變化，整理課堂延伸問題與學習反思。</p><nav><a href="#spring">零長度彈簧</a><a href="#bouguer">布蓋重力異常</a><a href="#gravity-process">重力資料判讀</a><a href="#reflection">演講心得</a><a href="assignment1.html">作業一分析</a><a href="data/作業一_報告_U11410003.docx" download>下載作業一 Word 報告</a><a href="assignment1-worksheet.html" download="作業一介紹_學習單完成版.html">下載作業一學習單</a></nav></header>
 <main>
 <p class="intro">本頁整理兩個課程延伸問題與演講心得初稿；作業一已另設完整分析專頁，依更新版結果整理兩條主要斷層、四個平面異常體、剖面正演參數、RMS 誤差與結論。<a href="assignment1.html">前往作業一：更新版剖面重磁試算分析 →</a>　<a href="assignment1-worksheet.html" download="作業一介紹_學習單完成版.html">下載「作業一介紹」學習單完成版</a>　<a href="data/作業一_報告_U11410003.docx" download>下載 Claude 製作的作業一 Word 報告（DOCX）</a></p>
 <section class="section" id="spring"><div class="kicker">01 · INSTRUMENT PRINCIPLE</div><h2>零長度彈簧是什麼？設計目的與原理</h2>
@@ -32,6 +32,39 @@ a{color:var(--blue)}ul{padding-left:1.3rem}li{margin:.35rem 0}
 <h3>3. 共同判讀原則</h3><div class="formula">重力異常的正負，取決於密度差 × 岩體體積與形狀 × 埋藏深度</div><ul><li><strong>正異常：</strong>相對高密度物質對測點的重力貢獻較大。</li><li><strong>負異常：</strong>相對低密度物質的影響較大，例如厚層低密度沉積物或空洞。</li><li><strong>判讀時：</strong>需同時考慮區域背景、地形改正、布蓋改正、岩性與構造，不宜只憑背斜或上盤名稱判斷。</li></ul>
 <div class="callout">此處的背斜與斷層圖為概念示意，並非特定測區的實測剖面。正異常是密度模型的結果，不是構造名稱的固定屬性。</div>
 </div></section>
+
+<section class="section" id="gravity-process"><div class="kicker">03 · FROM MEASUREMENT TO INTERPRETATION</div><h2>重力資料如何從量測走向地質解釋？</h2>
+<div class="card">
+<p class="lead">重力探勘不是直接「看見」地下岩層，而是量測不同位置的重力場差異，再透過物理模型推測地下質量如何分布。量測值是觀測資料，重力異常是經過必要改正後的結果，地質構造則是對異常所提出的解釋；三者不能混為一談。</p>
+<h3>1. 重力儀量到的是什麼？</h3>
+<p>地表重力加速度主要受地球質量、測點緯度、測點高程、地形，以及測點附近地下密度分布影響。相對重力儀通常比較不同測站之間的重力差，而不是單獨給出地下某一岩層的密度。若要比較不同測站，必須先處理儀器漂移、潮汐、緯度、高程與地形等效應。</p>
+<div class="formula">觀測重力 → 儀器與環境改正 → 重力異常 → 地質模型判釋</div>
+<h3>2. 為什麼要做重力改正？</h3>
+<div class="grid">
+<div class="mini"><strong>儀器漂移與潮汐</strong>彈簧式重力儀可能隨時間產生零點漂移；月球與太陽引潮力也會讓重力隨時間微幅變化。重複測站或基點閉合可協助檢查漂移。</div>
+<div class="mini"><strong>緯度改正</strong>地球自轉與扁率使正常重力隨緯度改變。不同緯度的測值不能直接當成地下構造差異。</div>
+<div class="mini"><strong>自由空氣改正</strong>測點高度不同，與地心距離不同，正常重力也隨高度改變。自由空氣改正用來處理高程造成的重力變化。</div>
+<div class="mini"><strong>布蓋改正</strong>測站與基準面之間的岩石層本身具有質量，需估算其重力效應。簡化水平板近似可用密度與高程計算。</div>
+<div class="mini"><strong>地形改正</strong>山脈、山谷與起伏地形不是無限水平板，會造成額外吸引或質量缺失效應，需依地形模型估算。</div>
+<div class="mini"><strong>基準與單位</strong>需確認重力基準、測站位置、高程基準及單位一致；mGal 是重力加速度單位，1 mGal = 10⁻⁵ m/s²。</div>
+</div>
+<h3>3. 布蓋重力異常的直觀意義</h3>
+<p>布蓋重力異常常用來凸顯地下密度分布造成的重力差異。若某區地下有較高密度岩體，其他條件相近時可能形成正異常；若有低密度沉積層、破碎帶或空洞，則可能形成負異常。但實際解釋仍須確認採用的是簡單布蓋異常或完整布蓋異常，以及是否已完成地形改正。</p>
+<p>在理想化無限水平板模型中，厚度為 h、密度差為 Δρ 的板體重力效應為：</p>
+<div class="formula">Δg = 2πGΔρh　　（SI 制）</div>
+<p>在常用地球物理單位下，可寫成約 41.94 × Δρ（g/cm³）× h（km）mGal。這個關係適合快速估算厚度或密度差，但它假設板體橫向延伸很廣；對有限寬度的地塹、球體或不規則岩體，不能直接把它當成精確正演解。</p>
+<h3>4. 重力異常的正負不是構造名稱決定的</h3>
+<ul>
+<li><strong>背斜：</strong>若高密度深部岩層向上拱起、埋藏變淺，可能造成正異常；若上拱岩層密度較低，則未必如此。</li>
+<li><strong>向斜或地塹：</strong>若低密度沉積物較厚、基盤較深，可能形成負異常；但其中若有高密度侵入體，局部也可能出現正異常。</li>
+<li><strong>斷層：</strong>重力階梯或梯度帶可能反映斷層兩側基盤深度或岩性差異，但異常形態也可能由多個地質體疊加形成。</li>
+</ul>
+<h3>5. 磁力資料為什麼常呈正負偶極？</h3>
+<p>磁性岩體在地磁場中受到感應磁化，所產生的磁場方向與地磁場方向、岩體磁感率及幾何形狀有關。總磁力異常是觀測磁場在地磁場方向上的投影，因此同一磁性岩體上方可能同時出現正、負異常瓣，峰值也不一定位於岩體正上方。不能把一正一負兩個色塊直接解釋成兩個不同岩體。</p>
+<h3>6. 聯合判釋的價值與限制</h3>
+<p>重力主要對密度差敏感，磁力主要對磁化強度差敏感。兩種方法對同一岩體的反應不同，合併判讀可降低部分解釋歧義。例如高重力且強磁力可能支持高密度、高磁感率岩體；高重力但弱磁力可能支持石灰岩等低磁性高密度岩體；強磁力但重力不明顯則可能代表磁性強、但密度與圍岩接近的岩體。</p>
+<div class="callout"><strong>重要觀念：</strong>重力與磁力反演通常具有非唯一性。不同的深度、半徑、形狀與物性差組合，可能產生相似的異常曲線。可靠解釋需要地質資料、鑽井、震測或電磁法等獨立證據交叉驗證。</div>
+</div></section>
 <section class="section" id="reflection"><div class="kicker">03 · LEARNING REFLECTION</div><h2>演講心得</h2>
 <div class="card"><span class="tag">演講心得初稿</span><span class="tag">待依演講資料校訂</span>
 <p>這次課程相關的演講與地球物理探勘學習，讓我重新理解到，地球物理測量並不是單純操作儀器、取得數值而已。從重力儀的設計原理，到測站資料的整理與異常判讀，每一個步驟都與物理原理、儀器特性及地下地質條件密切相關。</p>
@@ -40,5 +73,5 @@ a{color:var(--blue)}ul{padding-left:1.3rem}li{margin:.35rem 0}
 <p>整體而言，這些學習使我認識到地球物理探勘是一個從儀器、現地測量、資料處理到地質解釋彼此連結的過程。未來若再次進行測站量測或分析重力資料，我會更注意儀器原理、測量品質與資料背後的地質意義，而不是只把計算結果當成最後答案。</p>
 <p class="notice">編輯註：目前未取得演講投影片、講者資訊或演講紀錄，因此這篇先以本課程的重力測量與地球物理探勘主題撰寫為通用初稿，沒有杜撰講者姓名、演講案例或特定內容。提供演講資料後，可再改成真正對應該場演講的心得。</p>
 </div></section>
-</main><footer>Gravity Speak · 地球物理課程學習紀錄</footer>
+</main><footer>Gravity Speak · 地球物理課程學習紀錄｜觀測、改正、異常與地質模型</footer>
 </body></html>
